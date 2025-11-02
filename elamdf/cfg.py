@@ -69,8 +69,8 @@ def get_local_cfg(block_list):
 
 
 # assume labels are globally unique because I am lazy
-def cfg():
-    prog = json.load(sys.stdin)
+def cfg(prog):
+
     cfg = {}  # label : edges
 
     for f in prog['functions']:
@@ -78,8 +78,9 @@ def cfg():
         c = get_local_cfg(bmap)
         cfg.update(c)
 
-    print(cfg)
+    return cfg
 
 
 if __name__ == "__main__":
-    cfg()
+    prog = json.load(sys.stdin)
+    print(cfg(prog))
